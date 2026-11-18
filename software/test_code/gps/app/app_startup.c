@@ -29,7 +29,7 @@ SPACECRAFT_STATE app_startup(void){
     init_lm75();
 
     // Initialising the GPS UART - Parameters defined in config.h
-    init_uart_gps();
+    init_gps();
 
     printf("STARTUP \n");
 
@@ -82,7 +82,7 @@ void init_lm75(){
 
 
 
-void init_uart_gps(){
+void init_gps(){
 
     uart_init(UART_ID, BAUD_RATE);
 
