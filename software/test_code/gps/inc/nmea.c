@@ -1,6 +1,6 @@
 #include "nmea.h"
 #include "config.h"
-
+#include <stdlib.h>
 
 // Circular Buffer
 #define BUFFER_SIZE 2048
@@ -12,50 +12,28 @@ bool isFull_Flag = false;
 
 // RX interrupt handler
 void on_uart_rx() {
-    // Perform action based on the interrupt
-    // Drain the FIFO. Reading the data is what clears the RX interrupt.
-    
     while (uart_is_readable(UART_ID)) {
-        uint8_t byte_in = uart_getc(UART_ID);
+        uint8_t byte_in = uart_getc(UART_ID);       // always read, this clears the interrupt
 
-        if( isFull_Flag ){
-            return;
-        } else {
+        uint16_t next = (Head + 1) % BUFFER_SIZE;
+        if (next != Tail) {                          
             CircularBuffer[Head] = byte_in;
-            Head = (Head + 1) % BUFFER_SIZE;
-            if(Head == Tail){
-                isFull_Flag = 1;
-            }
+            Head = next;
         }
-
     }
-    
-    // Clear the interrupt flag (important)
 }
 
+// Read from Circular Buffer
 static bool ReadFromBuffer(uint8_t *data) {
-    // Pause interrupts so the ISR can't touch Head/flag mid-read
-    uint32_t irq_state = save_and_disable_interrupts();
-
-    if (Head == Tail && !isFull_Flag) {
-        restore_interrupts(irq_state);
-        return false;                        // empty
+    if (Head == Tail) {
+        return false;                                // empty
     }
     *data = CircularBuffer[Tail];
     Tail = (Tail + 1) % BUFFER_SIZE;
-    isFull_Flag = false;
-
-    restore_interrupts(irq_state);
     return true;
 }
 
-
-
-
-
-
-
-/**
+/** 
  * @brief Processes incoming GPS data from the UART interface.
  *
  * This function reads NMEA sentences from the UART interface, validates them,
@@ -65,39 +43,34 @@ static bool ReadFromBuffer(uint8_t *data) {
  */
 void process_gps_data(GPSData *gps_data)
 {
-    char nmea_buffer[MAX_NMEA_LENGTH];
-    int chars_read = 0;
+    static char line[MAX_NMEA_LENGTH];
+    static int  len = 0;
+    uint8_t c;
 
-    while (true)
-    {
-        // string too long
-        if (chars_read >= MAX_NMEA_LENGTH - 1)
-            break;
-        char received_char = uart_getc(UART_ID);
-        // ignore zero bytes
-        if (received_char == 0) {
+    while (ReadFromBuffer(&c)) {    // Replaces while true as only remians true whilst tere are bytes to be read
+        if (c == 0){
+            continue;   // Ignore 0 bytes
+        }     
+        if (c == '$'){
+            len = 0;      // new sentence: restart le counter
+        } 
+
+        if (len >= MAX_NMEA_LENGTH - 2) {         // too long: start over
+            len = 0;
             continue;
         }
-        nmea_buffer[chars_read] = received_char;
 
-        // NMEA strings are terminated by a newline character
-        if ((int)received_char == 10)
-        {
-            nmea_buffer[chars_read + 1] = '\0';
+        line[len++] = (char)c;  //satic so keeps state between calls - adds the read byte
 
-            if (parse_nmea_gps(nmea_buffer, gps_data))
-            {
-                printf("Valid GPS Data Received\n");
+        if (c == '\n') {    // If newline, means end of a NMEA string, add terminating byte afterwards to force parse of it
+            line[len] = '\0';
+            if (line[0] == '$') {       // If possible valid string // This could be stronger               
+                parse_nmea_gps(line, gps_data); //Parse the buffer line and output the converted values to gps_data struct
             }
-            break;
-        }
-        else
-        {
-            chars_read++;
+            len = 0;    // Reset buffer counter after a newline
         }
     }
 }
-
 
 
 /**
@@ -119,7 +92,11 @@ bool parse_nmea_gps(char *nmea_string, GPSData *gps_data)
     }
 
     // Ignore all NMEA strings that are not of type GPRMC
-    if (strncmp(nmea_string, "$GPRMC", 6) != 0)
+    // if (strncmp(nmea_string, "$GPRMC", 6) != 0)
+    // {
+    //     return false;
+    // }
+    if (strncmp(nmea_string, "$GNRMC", 6) != 0)
     {
         return false;
     }
@@ -173,8 +150,10 @@ bool parse_nmea_gps(char *nmea_string, GPSData *gps_data)
 bool validate_nmea_checksum(char *nmea_string)
 {
     int len = strlen(nmea_string);
-    printf("Checksum Validation - String Length: %d\n", len);
-    printf("Full NMEA String: %s", nmea_string);
+    
+    // removing prints for now
+    //printf("Checksum Validation - String Length: %d\n", len);
+    //printf("Full NMEA String: %s", nmea_string);
 
     if (len < 7)
     {
@@ -198,8 +177,8 @@ bool validate_nmea_checksum(char *nmea_string)
     char hex_checksum[3];
     snprintf(hex_checksum, sizeof(hex_checksum), "%02X", calculated_checksum);
 
-    printf("Calculated Checksum: %s\n", hex_checksum);
-    printf("Received Checksum: %s\n", checksum_ptr + 1);
+   // printf("Calculated Checksum: %s\n", hex_checksum);
+    //printf("Received Checksum: %s\n", checksum_ptr + 1);
 
     bool is_valid = strncmp(hex_checksum, checksum_ptr + 1, 2) == 0;
     if (!is_valid) {

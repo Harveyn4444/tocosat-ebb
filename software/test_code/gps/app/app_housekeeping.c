@@ -34,11 +34,11 @@ SPACECRAFT_STATE app_housekeeping(void){
         printf("|---------------------------------------------------------------|\n");
         printf("%d \n" , housekeeping_counter);
 
-        process_gps_data(&gps_data);
+        process_gps_data(&gps_data);    // There should be data in the buffer filled up from the interrupt
 
         if (gps_data.is_valid){
-            printf("Latitude: %.6f\n", gps_data.latitude);
-            printf("Longitude: %.6f\n", gps_data.longitude);
+            //printf("Latitude: %.6f\n", gps_data.latitude);
+            // /printf("Longitude: %.6f\n", gps_data.longitude);
             gps_data.is_valid = false;
         }
   
@@ -53,21 +53,8 @@ SPACECRAFT_STATE app_housekeeping(void){
         previous_telemetry_update = msSinceBoot;
     
         printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-        printf("\n");
-
+        printf("|---------------------------------------------------------------|\n");
+        
     }
 
     return HOUSEKEEPING;
