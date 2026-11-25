@@ -29,7 +29,16 @@ SPACECRAFT_STATE app_startup(void){
     init_rtc();
     init_lm75();
 
-    mpu6050_reset();
+    mpu6050_reset(i2c0 , SENS_MPU6050_ADDR);
+    mpu6050_config_gyro(i2c0, SENS_MPU6050_ADDR, RATE_1000_DEG_S);
+
+    //Reading AccX config back
+    const uint8_t ACCX_CONFIG_REGISTER = 0x1C; 
+    uint8_t accx_config = 0;
+    accx_config = mpu6050_read_register(i2c0, SENS_MPU6050_ADDR, ACCX_CONFIG_REGISTER);
+    printf("Acc X: 0x%X \n" , accx_config);
+
+
     // Initialising the GPS UART - Parameters defined in config.h
     init_gps();
 

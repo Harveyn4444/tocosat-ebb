@@ -62,6 +62,8 @@ extern float pico_internal_temperature;
 
 //IMU Readings
 extern int16_t acceleration[3], gyro[3], temp;
+extern int16_t acceleration_f[3], gyro_f[3];
+extern float dlpf_alpha;
 
 typedef struct
 {
