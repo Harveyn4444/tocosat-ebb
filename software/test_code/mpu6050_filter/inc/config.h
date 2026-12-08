@@ -61,8 +61,12 @@ extern int real_time[7];
 extern float pico_internal_temperature;
 
 //IMU Readings
-extern int16_t acceleration[3], gyro[3], temp;
+extern int16_t acceleration_raw[3], gyro_raw[3], temp;
 extern int16_t acceleration_f[3], gyro_f[3];
+extern int16_t acceleration_f_prev[3], gyro_f_prev[3];
+
+extern float acceleration_f_ms[3], gyro_f_rads[3];
+
 
 
 typedef struct

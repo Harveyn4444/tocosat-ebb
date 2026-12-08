@@ -27,8 +27,12 @@ float pico_internal_temperature = 0;
 
 GPSData gps_data = {0};
 
-int16_t acceleration[3] = {0};
-int16_t gyro[3] = {0};
+int16_t acceleration_raw[3] = {0};
+int16_t gyro_raw[3] = {0};
 int16_t acceleration_f[3] = {0};
 int16_t gyro_f[3] = {0};
+int16_t acceleration_f_prev[3] = {0};
+int16_t gyro_f_prev[3] = {0};
 int16_t  temp = 0;
+
+float acceleration_f_ms[3] = {0}, gyro_f_rads[3] = {0};
