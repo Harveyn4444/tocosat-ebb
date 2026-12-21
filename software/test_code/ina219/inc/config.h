@@ -25,8 +25,11 @@ typedef enum {
 
 extern SPACECRAFT_STATE spacecraft_state;
 
-#define SDA_PIN 8
-#define SCL_PIN 9
+#define SDA0_PIN 8
+#define SCL0_PIN 9
+#define SDA1_PIN 14
+#define SCL1_PIN 15
+
 
 #define LED_PIN_1 26
 #define LED_PIN_2 27 
@@ -45,6 +48,9 @@ extern uint64_t idle_state_update_timestamp;
 
 #define MAIN_RTC_ADDR 0x68
 #define SENS_MPU6050_ADDR 0x69
+
+#define POWER_INA219_ADDRESS 0x40
+#define INA219_I2C i2c1
 
 // Housekeeping Telemetry
 extern uint16_t housekeeping_telemetry_interval;

@@ -23,13 +23,17 @@ SPACECRAFT_STATE app_startup(void){
 
 	//Initialise I2C port at 400 kHz
     i2c_init(i2c0, 400 * 1000);
+    i2c_init(i2c1, 400 * 1000);
     // Initialise I2C pins
-    gpio_set_function(SDA_PIN, GPIO_FUNC_I2C);
-    gpio_set_function(SCL_PIN, GPIO_FUNC_I2C);
+    gpio_set_function(SDA0_PIN, GPIO_FUNC_I2C);
+    gpio_set_function(SCL0_PIN, GPIO_FUNC_I2C);
+    gpio_set_function(SDA1_PIN, GPIO_FUNC_I2C);
+    gpio_set_function(SCL1_PIN, GPIO_FUNC_I2C);
 
     // Initialising I2C interfaced Sensors
     init_rtc();
     init_lm75();
+    init_ina219();
 
     mpu6050_reset(i2c0 , SENS_MPU6050_ADDR);
     mpu6050_config_gyro(i2c0, SENS_MPU6050_ADDR, RATE_1000_DEG_S);
@@ -117,6 +121,8 @@ void init_gps(){
 
 void init_ina219(){
 
-
+    //Start Initial Talking to INA219
+    ina219_config(INA219_I2C , POWER_INA219_ADDRESS);
+    ina219_calibrate(INA219_I2C , POWER_INA219_ADDRESS);
     
-}
+} 

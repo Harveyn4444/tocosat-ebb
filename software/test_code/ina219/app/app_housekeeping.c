@@ -29,6 +29,11 @@ SPACECRAFT_STATE app_housekeeping(void){
         pcf8520_read_raw(i2c0 , MAIN_RTC_ADDR, raw_time);
         pcf8520_convert_time(real_time, raw_time);
 
+        float bus_voltage = ina219_read_bus(INA219_I2C, POWER_INA219_ADDRESS);
+        float shunt_voltage = ina219_read_shunt(INA219_I2C, POWER_INA219_ADDRESS); 
+        float power = ina219_read_power(INA219_I2C, POWER_INA219_ADDRESS);
+        float current = ina219_read_current(INA219_I2C, POWER_INA219_ADDRESS);
+
         mpu6050_read_raw(i2c0, SENS_MPU6050_ADDR, acceleration, gyro, &temp);
 
         // Applying Filter
@@ -40,9 +45,6 @@ SPACECRAFT_STATE app_housekeeping(void){
         // mpu6050_read_gyro(i2c0, SENS_MPU6050_ADDR, gyro);
 
 
-        printf("|---------------------------------------------------------------|\n");
-        // printf("%d \n" , housekeeping_counter);
-
         process_gps_data(&gps_data);    // There should be data in the buffer filled up from the interrupt
 
         if (gps_data.is_valid){
@@ -51,6 +53,7 @@ SPACECRAFT_STATE app_housekeeping(void){
             gps_data.is_valid = false;
         }
   
+        printf("\n");
        
         printf("%02d:%02d:%02d ", real_time[2], real_time[1], real_time[0]);
         printf("%02d/%02d/%02d ", real_time[3], real_time[5], real_time[6]);
@@ -74,9 +77,12 @@ SPACECRAFT_STATE app_housekeeping(void){
         // mpu6050_read_acceleration(i2c0, SENS_MPU6050_ADDR, acceleration);
         // float accX = acceleration[0] / 16384.0f;    // te .0f means to divide as a float casts the other value to a float temorarliy
         float accX = acceleration_f[0] / 16384.0f;    // te .0f means to divide as a float casts the other value to a float temorarliy
-        printf("Acc. X = %.3fg" , accX);
+        printf("Acc. X = %.3fg \n" , accX);
 
-
+        printf("Bus Voltage: %0.2f V\n" , bus_voltage);
+        printf("Shunt Voltage: %0.2f V\n" , shunt_voltage);
+        printf("Power %0.2f mW\n" , power);
+        printf("Current: %0.2f A\n" , current);
         
         previous_telemetry_update = msSinceBoot;
     

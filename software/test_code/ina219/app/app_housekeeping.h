@@ -8,6 +8,7 @@
 #include "../inc/pcf8523.h"
 #include "../inc/nmea.h"
 #include "../inc/mpu6050.h"
+#include "../inc/ina219.h"
 
 #ifdef __cplusplus
 extern "C" {
