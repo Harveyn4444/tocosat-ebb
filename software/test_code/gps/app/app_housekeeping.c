@@ -31,7 +31,7 @@ SPACECRAFT_STATE app_housekeeping(void){
 
 
 
-        printf("|---------------------------------------------------------------|\n");
+        printf("\n|---------------------------------------------------------------|\n");
         printf("%d \n" , housekeeping_counter);
 
         process_gps_data(&gps_data);    // There should be data in the buffer filled up from the interrupt

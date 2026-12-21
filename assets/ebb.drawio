@@ -1,0 +1,135 @@
+<mxfile host="Electron" pages="2">
+  <diagram id="tCFO5ZJH2ui5qy6I_djq" name="ebb">
+    <mxGraphModel dx="1414" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-1" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Power" vertex="1">
+          <mxGeometry height="270" width="460" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-2" parent="PmK_YOZ1ezeok7lNGELP-1" style="rounded=0;whiteSpace=wrap;html=1;" value="INA219 Example" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-3" parent="PmK_YOZ1ezeok7lNGELP-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ADS1115 Example" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-4" parent="PmK_YOZ1ezeok7lNGELP-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Thermistor Read Example" vertex="1">
+          <mxGeometry height="60" width="120" x="314" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-5" parent="PmK_YOZ1ezeok7lNGELP-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Set and configure sensors" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-6" parent="PmK_YOZ1ezeok7lNGELP-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Simple conops with periodic telemetry" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-7" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Main" vertex="1">
+          <mxGeometry height="270" width="460" x="560" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-8" parent="PmK_YOZ1ezeok7lNGELP-7" style="rounded=0;whiteSpace=wrap;html=1;" value="RTC Example" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-9" parent="PmK_YOZ1ezeok7lNGELP-7" style="rounded=0;whiteSpace=wrap;html=1;" value="LM75 Example" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-10" parent="PmK_YOZ1ezeok7lNGELP-7" style="rounded=0;whiteSpace=wrap;html=1;" value="SD Card Example" vertex="1">
+          <mxGeometry height="60" width="120" x="314" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-11" parent="PmK_YOZ1ezeok7lNGELP-7" style="rounded=0;whiteSpace=wrap;html=1;" value="Set and configure sensors" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-12" parent="PmK_YOZ1ezeok7lNGELP-7" style="rounded=0;whiteSpace=wrap;html=1;" value="Simple conops with periodic telemetry" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-13" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Sensors" vertex="1">
+          <mxGeometry height="270" width="460" x="1070" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-14" parent="PmK_YOZ1ezeok7lNGELP-13" style="rounded=0;whiteSpace=wrap;html=1;" value="MPU6050" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-15" parent="PmK_YOZ1ezeok7lNGELP-13" style="rounded=0;whiteSpace=wrap;html=1;" value="GPS" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-16" parent="PmK_YOZ1ezeok7lNGELP-13" style="rounded=0;whiteSpace=wrap;html=1;" value="Radio" vertex="1">
+          <mxGeometry height="60" width="120" x="314" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-17" parent="PmK_YOZ1ezeok7lNGELP-13" style="rounded=0;whiteSpace=wrap;html=1;" value="Set and configure sensors" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="PmK_YOZ1ezeok7lNGELP-18" parent="PmK_YOZ1ezeok7lNGELP-13" style="rounded=0;whiteSpace=wrap;html=1;" value="Simple conops with periodic telemetry" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="200" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ebb-power" id="zuUPuBmzwsyxthCF-nl3">
+    <mxGraphModel dx="982" dy="540" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wzzvQAbreufHgoNWgy4S-1" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Vertical Container" vertex="1">
+          <mxGeometry height="860" width="1310" x="160" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-15" edge="1" parent="wzzvQAbreufHgoNWgy4S-1" source="wzzvQAbreufHgoNWgy4S-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wzzvQAbreufHgoNWgy4S-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-2" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ads1115" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-3" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; background-color: light-dark(rgb(255, 255, 255), rgb(34, 34, 34)); display: inline !important;&quot;&gt;pico exampes code&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-4" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="turn example fucntions into a .c and .h" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-5" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="get simple readings" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-19" edge="1" parent="wzzvQAbreufHgoNWgy4S-1" source="wzzvQAbreufHgoNWgy4S-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wzzvQAbreufHgoNWgy4S-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-6" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Add ability for configuring adc" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-7" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="INA219" vertex="1">
+          <mxGeometry height="60" width="120" x="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-8" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; background-color: light-dark(rgb(255, 255, 255), rgb(34, 34, 34)); display: inline !important;&quot;&gt;pico exampes code&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="240" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-9" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="turn example fucntions into a .c and .h" vertex="1">
+          <mxGeometry height="60" width="120" x="240" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-10" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="get simple readings" vertex="1">
+          <mxGeometry height="60" width="120" x="240" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-11" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Add ability for configuring" vertex="1">
+          <mxGeometry height="60" width="120" x="240" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-20" edge="1" parent="wzzvQAbreufHgoNWgy4S-1" source="wzzvQAbreufHgoNWgy4S-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wzzvQAbreufHgoNWgy4S-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-12" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Thermistor" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-21" edge="1" parent="wzzvQAbreufHgoNWgy4S-1" source="wzzvQAbreufHgoNWgy4S-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wzzvQAbreufHgoNWgy4S-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-13" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; background-color: light-dark(rgb(255, 255, 255), rgb(34, 34, 34)); display: inline !important;&quot;&gt;Simple read code&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="wzzvQAbreufHgoNWgy4S-14" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; background-color: light-dark(rgb(255, 255, 255), rgb(34, 34, 34)); display: inline !important;&quot;&gt;Create function calls&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="QE1jR2HqHnCZNujp7OS1-2" parent="wzzvQAbreufHgoNWgy4S-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Simple CONOPS" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="QE1jR2HqHnCZNujp7OS1-1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="160" y="420" as="sourcePoint" />
+            <mxPoint x="620" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
