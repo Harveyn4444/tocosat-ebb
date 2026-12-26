@@ -2,8 +2,6 @@
 #include "app_housekeeping.h"
 
 
-
-
 SPACECRAFT_STATE app_housekeeping(void){
 
     // Periodically updates a counter
@@ -36,7 +34,9 @@ SPACECRAFT_STATE app_housekeeping(void){
 
         float raw = ads1115_read(i2c1, POWER_ADS1115_ADDRESS, MUX_AIN0_GND);
         float volts = raw * (4.096f / 32768.0f); // 16 Bit conversion 4.096V gain
-                
+        float thermistor_temperaure = calculate_thermistor_temperature(volts);        
+
+
         mpu6050_read_raw(i2c0, SENS_MPU6050_ADDR, acceleration, gyro, &temp);
 
         // Applying Filter
@@ -88,6 +88,7 @@ SPACECRAFT_STATE app_housekeeping(void){
         printf("Current: %0.2f A\n" , current);
 
         printf("Thermistor Voltage: %.4f \n" , volts);
+        printf("Thermistor Temperature: %.2f \n" , thermistor_temperaure);
         
         previous_telemetry_update = msSinceBoot;
     
@@ -97,4 +98,19 @@ SPACECRAFT_STATE app_housekeeping(void){
     }
 
     return HOUSEKEEPING;
+}
+
+float calculate_thermistor_temperature(float voltage){
+    const float Vin = 3.3;
+    const uint16_t R2 = 3000;
+    const uint16_t R_0 = 3000;
+    const uint16_t beta = 3892;
+
+    // float thermistor_resistance = R2 * ((Vin / voltage) - 1);
+    float thermistor_resistance = R2 * (voltage / (Vin - voltage));
+    float thermistor_temperature = 1 / ( (1 / 298.15) + (1.0f / beta) *   log(thermistor_resistance / R_0) ); //Simpliied Steinhart-Hart eq - B parameter
+
+    //return thermistor_temperature;//May need to change type as coulld return float
+ // Convert Kelvin to Celsius
+    return thermistor_temperature - 273.15f;
 }

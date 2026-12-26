@@ -2,6 +2,7 @@
 #define _APP_HOUSEKEEPING_H
 
 #include <stdint.h>
+#include <math.h>
 #include "../inc/config.h"
 #include "../inc/adc.h"
 #include "../libs/pico-lm75/lm75.h"
@@ -18,6 +19,9 @@ extern "C" {
 
 SPACECRAFT_STATE app_housekeeping(void);
 
+
+// Helper function to calculate temperature from thermistor
+float calculate_thermistor_temperature(float voltage);
 
 #ifdef __cplusplus
 }
